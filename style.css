@@ -1,0 +1,310 @@
+:root {
+  --blue: #23519c;
+  --yellow: #e5ff35;
+  --margin: 24px;
+  --display: "Climate Crisis", "Arial Black", sans-serif;
+  color: var(--yellow);
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--blue);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+}
+
+.top {
+  position: absolute;
+  z-index: 3;
+  inset: var(--margin) var(--margin) auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--display);
+}
+
+.top a {
+  text-decoration: none;
+}
+
+.top a:hover,
+.top a[aria-current] {
+  text-decoration: underline;
+}
+
+.brand {
+  font-size: clamp(25px, 3.36vw, 51px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  width: min(40vw, 580px);
+  gap: 16px;
+  font-size: clamp(12px, 1.38vw, 21px);
+}
+
+.scene {
+  position: relative;
+  height: 100svh;
+  min-height: 440px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, #23519C 83.54%, #98AED1 95.04%, #FFF 100%);
+}
+
+#wordmark {
+  position: absolute;
+  inset: auto 0 12.5%;
+  margin: 0;
+  text-align: center;
+  font: 400 11.6vw/1 var(--display);
+  white-space: nowrap;
+}
+
+.fact {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: 49%;
+  left: 50%;
+  width: min(1120px, calc(100% - 2 * var(--margin)));
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.fact h2 {
+  margin: 0;
+  font-size: clamp(29px, 3.9vw, 59px);
+  line-height: 1.03;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.fact p {
+  max-width: 850px;
+  margin: .25em auto 0;
+  font-size: clamp(17px, 2vw, 30px);
+  line-height: 90%;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.fact .underlined {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: .13em;
+}
+
+.fact .comparison+p {
+  margin-top: .75em;
+}
+
+#wordmark {
+    text-shadow: 0 0 3px #e5ff35,
+    0 0 9px #e5ff35;
+
+}
+.fact {
+  text-shadow: 0 0 6px #e5ff35;
+  
+}
+
+button {
+  color: inherit;
+}
+
+.action {
+  position: absolute;
+  top: 70.25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(369px, calc(100% - 2 * var(--margin)));
+  min-height: clamp(54px, 7.5svh, 74px);
+  border: 1px solid currentColor;
+  background: transparent;
+  font: 400 clamp(21px, 2.12vw, 32px)/1.15 var(--display);
+  cursor: pointer;
+}
+
+.action.start {
+  top: 50%;
+  width: min(263px, calc(100% - 2 * var(--margin)));
+}
+
+.action:hover {
+  color: var(--blue);
+  background: var(--yellow);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+#waste {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scene.grabbable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.scene.dragging {
+  cursor: grabbing;
+}
+
+.scene.playing {
+  touch-action: none;
+}
+
+.page {
+  max-width: 1120px;
+  margin: auto;
+  padding: 130px var(--margin) 48px;
+  font-size: clamp(16px, 2vw, 21px);
+  line-height: 1.55;
+}
+
+.page h1 {
+  font: 400 clamp(36px, 6vw, 76px)/1.1 var(--display);
+  margin: 0 0 .35em;
+}
+
+#city-map {
+  height: min(52vh, 480px);
+  min-height: 260px;
+  background: #98aed1;
+}
+
+#locations {
+  padding-left: 1.25em;
+}
+
+@media (max-width: 600px) {
+  .top {
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px 12px;
+    width: auto;
+  }
+
+  #wordmark {
+    bottom: 18%;
+    font-size: 14vw;
+  }
+
+  .fact {
+    top: 42%;
+  }
+
+  .action:not(.start) {
+    top: 76%;
+  }
+}
+
+@font-face {
+  font-family: "Climate Crisis Local";
+  src: url("assets/climate-crisis.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --display: "Climate Crisis", "Climate Crisis Local", "Arial Black", sans-serif;
+}
+
+@property --gradient-rise {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.scene {
+  --gradient-rise: 0%;
+
+  background: linear-gradient(180deg,
+      #23519c calc(83.54% - var(--gradient-rise)),
+      #98aed1 calc(95.04% - var(--gradient-rise)),
+      #fff 100%);
+
+  transition: --gradient-rise 700ms ease-in-out;
+}
+
+.scene[data-fact="1"] {
+  --gradient-rise: 2%;
+}
+
+.scene[data-fact="2"] {
+  --gradient-rise: 5%;
+}
+
+.scene[data-fact="3"] {
+  --gradient-rise: 8%;
+}
+
+.scene[data-fact="4"] {
+  --gradient-rise: 14%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    transition: none;
+  }
+}
+
+#city-map {
+  height: 480px;
+  border: 1px solid #e5ff35;
+  border-radius: 12px;
+}
+
+.dropoff-pin {
+  background: #e5ff35;
+  border: 2px solid #23519c;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgb(229 255 53 / 35%);
+}
+
+#city-map .leaflet-popup-content-wrapper,
+#city-map .leaflet-popup-tip {
+  background: #23519c;
+  color: #e5ff35;
+}
+
+#city-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.95);
+}
+#locations ~ p {
+  margin: 0.3em 0;
+  line-height: 1.2;
+}
+#why p {
+  line-height: 1.25;
+  margin: 0;
+}
+
+#why p + p {
+  margin-top: 0.65em;
+}

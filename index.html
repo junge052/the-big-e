@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Big E</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/map.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/matter.min.js" defer></script>
+  <script src="assets/map.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="top">
+    <a class="brand" href="#home">The Big E</a>
+    <nav aria-label="Main">
+      <a href="#map">Map</a>
+      <a href="#resources">Resources</a>
+      <a href="#why">Why</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="scene" aria-label="The Big E interactive story">
+      <h1 id="wordmark">The Big E</h1>
+      <div class="fact" id="fact" aria-live="polite" hidden>
+        <h2 id="stat"></h2>
+        <p id="detail"></p>
+      </div>
+      <button type="button" class="action start" id="advance">Go !</button>
+      <canvas id="waste" aria-hidden="true"></canvas>
+    </section>
+    <section id="map" class="page" hidden>
+      <h1 tabindex="-1">Map</h1>
+      <p>Find free NYC Sanitation e-waste drop-off sites in all five boroughs. Sites serve NYC residents and typically
+        open Tuesday through Saturday, 9 a.m.-3 p.m.</p>
+      <div id="city-map" aria-label="Map of NYC Sanitation drop-off sites" hidden></div>
+      <ul id="locations"></ul>
+      <p><a href="https://www.nyc.gov/site/dsny/what-we-do/programs/special-waste-drop-off.page">Check accepted items,
+          access directions, and closures with NYC Sanitation</a>.</p>
+      <p><a href="https://www.nyc.gov/site/dsny/collection/get-rid-of/electronics.page">Find other electronics drop-off
+          and collection options</a>.</p>
+    </section>
+    <section id="resources" class="page" hidden>
+      <h1 tabindex="-1">Resources</h1>
+      <ul>
+        <li><a href="#map">Find a free NYC drop-off</a></li>
+        <li><a href="https://www.nyc.gov/site/dsny/collection/get-rid-of/electronics.page">NYC Sanitation electronics
+            disposal guide</a></li>
+        <li><a href="https://ewastemonitor.info/the-global-e-waste-monitor-2024/">Global E-waste Monitor 2024</a></li>
+      </ul>
+    </section>
+    <section id="why" class="page" hidden>
+      <h1 tabindex="-1">Why</h1>
+      <p>Every new fact adds a discarded device to the screen. <br>Moving the waste makes the buildup visible and gives
+        you
+        a way to<br>explore what happens to electronics after we’re done with them.</p>
+      <p>Have something to get rid of? <a href="#map">Find a free NYC drop-off</a>.</p>
+    </section>
+  </main>
+</body>
+
+</html>
