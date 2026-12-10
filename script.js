@@ -434,12 +434,12 @@ async function nextFact() {
 
     fact.animate(
       [
-        { opacity: 0, translate: '0 10px' },
+        { opacity: 0, translate: '0 8px' },
         { opacity: 1, translate: '0 0' },
       ],
       {
         duration: 1000,
-        easing: 'ease-out',
+        easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
       }
     );
   }
@@ -487,10 +487,10 @@ function route() {
   if (!map) {
     document.querySelector('#city-map').hidden = false;
     map = L.map('city-map', { scrollWheelZoom: false });
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19,
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
     }).addTo(map);
     for (const [name, address, coordinates] of citySites) {
       const link = document.createElement('a');
