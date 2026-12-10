@@ -438,7 +438,7 @@ async function nextFact() {
         { opacity: 1, translate: '0 0' },
       ],
       {
-        duration: 1000,
+        duration: 800,
         easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
       }
     );
